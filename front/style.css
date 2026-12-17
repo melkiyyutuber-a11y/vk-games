@@ -277,6 +277,7 @@ h1,h2{color:#f3d98a;text-shadow:0 1px 0 #000}
 .power.top{margin:4px 0 10px}
 /* ─── большая карта: на пол-экрана, листается пальцем во все стороны ─── */
 .mapwrap.world{height:58vh;min-height:330px;overflow:auto;touch-action:pan-x pan-y}
+.mapwrap.world{cursor:grab}.mapwrap.world.dragging{cursor:grabbing;user-select:none}.mapwrap.world.dragging .region{cursor:grabbing}
 .mapwrap.world svg{width:calc(var(--z,4.2) * 100%);height:auto}
 .mapbox{position:relative}
 .zoom{position:absolute;right:8px;bottom:18px;display:flex;flex-direction:column;gap:6px;z-index:2}

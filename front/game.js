@@ -615,6 +615,43 @@ const UI = {
   },
 };
 
+// ───────── перетаскивание карты мышью (на телефоне карта и так листается пальцем) ─────────
+const drag = { on: false, moved: false, x: 0, y: 0, sl: 0, st: 0, m: null };
+document.addEventListener('pointerdown', (e) => {
+  if (e.pointerType === 'touch' || e.button !== 0) return;
+  const m = e.target.closest('#worldmap');
+  if (!m) return;
+  Object.assign(drag, { on: true, moved: false, x: e.clientX, y: e.clientY, sl: m.scrollLeft, st: m.scrollTop, m });
+});
+document.addEventListener('pointermove', (e) => {
+  if (!drag.on) return;
+  const dx = e.clientX - drag.x, dy = e.clientY - drag.y;
+  if (!drag.moved && Math.hypot(dx, dy) < 6) return;
+  if (!drag.moved) { drag.moved = true; drag.m.classList.add('dragging'); }
+  drag.m.scrollLeft = drag.sl - dx; drag.m.scrollTop = drag.st - dy;
+  e.preventDefault();
+});
+const dragEnd = () => { if (!drag.on) return; drag.on = false; if (drag.m) drag.m.classList.remove('dragging'); };
+document.addEventListener('pointerup', dragEnd);
+document.addEventListener('pointercancel', dragEnd);
+// после перетаскивания отпускание кнопки не должно выбирать территорию
+document.addEventListener('click', (e) => { if (drag.moved) { drag.moved = false; e.stopImmediatePropagation(); e.preventDefault(); } }, true);
+document.addEventListener('dragstart', (e) => { if (e.target.closest && e.target.closest('#worldmap')) e.preventDefault(); });
+// колёсико мыши — масштаб вокруг курсора
+document.addEventListener('wheel', (e) => {
+  const m = e.target.closest && e.target.closest('#worldmap');
+  if (!m || m.classList.contains('cont') || e.ctrlKey) return;
+  e.preventDefault();
+  const r = m.getBoundingClientRect(), cx = e.clientX - r.left, cy = e.clientY - r.top;
+  const fx = (m.scrollLeft + cx) / m.scrollWidth, fy = (m.scrollTop + cy) / m.scrollHeight;
+  const z = clamp(view.zoom * (e.deltaY < 0 ? 1.15 : 1 / 1.15), 1, 10);
+  if (z === view.zoom) return;
+  view.zoom = z; m.style.setProperty('--z', z);
+  const minZ = Math.max(1, m.clientHeight / m.clientWidth * 970 / (WORLD.h - 75));
+  if (view.zoom < minZ) { view.zoom = +minZ.toFixed(2); m.style.setProperty('--z', view.zoom); }
+  m.scrollLeft = fx * m.scrollWidth - cx; m.scrollTop = fy * m.scrollHeight - cy;
+}, { passive: false });
+
 // ───────── обработка нажатий ─────────
 document.addEventListener('click', (e) => {
   if (e.target.id === 'modal' && !$('#modal').dataset.lock) return UI.close();
