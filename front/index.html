@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+<meta name="theme-color" content="#2b3a1f">
+<title>Фронт: Захват мира</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header id="top">
+  <div class="res" data-act="shop"><img class="ic" src="img/ui/gold.webp" alt=""><b id="r-gold">0</b></div>
+  <div class="res" data-act="shop"><img class="ic" src="img/ui/crystal.webp" alt=""><b id="r-cry">0</b></div>
+  <div class="res energy" data-act="energy"><img class="ic" src="img/ui/energy.webp" alt=""><b id="r-en">0</b><small id="r-entimer"></small></div>
+  <div class="res" data-act="tab:rating"><img class="ic" src="img/ui/medal.webp" alt=""><b id="r-score">0</b></div>
+  <div class="res army" data-act="tab:army"><img class="ic" src="img/ui/em-l.webp" alt=""><b id="r-l">0</b><img class="ic" src="img/ui/em-a.webp" alt=""><b id="r-a">0</b><img class="ic" src="img/ui/em-s.webp" alt=""><b id="r-s">0</b></div>
+</header>
+<main id="screen"></main>
+<nav id="tabs">
+  <button data-act="tab:map" data-tab="map"><img class="ti" src="img/ui/tab-map.webp" alt="">Карта</button>
+  <button data-act="tab:army" data-tab="army"><img class="ti" src="img/ui/tab-army.webp" alt="">Армия</button>
+  <button data-act="tab:hq" data-tab="hq"><img class="ti" src="img/ui/tab-hq.webp" alt="">Штаб</button>
+  <button data-act="tab:quests" data-tab="quests"><img class="ti" src="img/ui/tab-quests.webp" alt="">Задания<i id="q-dot" class="dot hidden"></i></button>
+  <button data-act="tab:rating" data-tab="rating"><img class="ti" src="img/ui/tab-rating.webp" alt="">Рейтинг</button>
+</nav>
+<div id="modal" class="hidden"><div class="sheet" id="sheet"></div></div>
+<div id="toast" class="hidden"></div>
+<script src="https://unpkg.com/@vkontakte/vk-bridge@2/dist/browser.min.js"></script>
+<script src="vk-common.js"></script>
+<script src="front-vk.js"></script>
+</body>
+</html>
